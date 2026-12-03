@@ -1,6 +1,6 @@
 # Privacy and data handling
 
-Updated: 23 November 2026.
+Updated: 3 December 2026.
 
 This document describes the free Mora Windows desktop application, maintained by
 [ahizechi](https://github.com/ahizechi). Mora does not require a Mora account,
@@ -26,8 +26,7 @@ Mora uses local information to run the features you configure:
   Credentials are sent to the relevant services when needed to authenticate or
   publish; local storage does not mean they are never transmitted.
 - **Settings:** connected channel names, output preferences, chat filters, appearance,
-  shortcuts, alert preferences, OBS scene rules and game-detection preferences are
-  saved locally. Some display preferences may also be held in the app's WebView2 storage.
+  shortcuts, alert preferences and OBS connection settings are saved locally. Some display preferences may also be held in the app's WebView2 storage.
 - **Chat:** Mora processes messages, usernames, user IDs, badges, emotes, moderation
   events and platform events such as subscriptions or gifts to display and filter
   your selected chats. The live chat buffer is held in memory rather than saved
@@ -85,12 +84,12 @@ Relevant policies include [GitHub](https://docs.github.com/en/site-policy/privac
 [Pusher's privacy information](https://pusher.com/security/).
 For other providers or a custom streaming server, check that provider's policy.
 
-## OBS, overlays and automatic delay
+## OBS and overlays
 
-Mora's local OBS connection can read scene names/current scene and apply the
-setup actions you request. Optional game detection checks running processes and
-local VALORANT logs or League of Legends' local game-data interface to decide
-when to change the delay.
+Mora's optional local OBS connection checks the OBS version and whether the Aitum
+Vertical plugin is installed, for the vertical video checklist. Its password is kept
+in Windows Credential Manager. When you add the private chat dock, Mora edits OBS's
+own settings file only while OBS is closed, and keeps a backup of the previous file.
 
 The private OBS dock, on-stream chat and delay badge are served locally. A dock or
 browser-source URL can contain an access token: treat it as private. Chat displayed
@@ -99,10 +98,13 @@ in an on-stream overlay becomes part of the broadcast sent to your enabled outpu
 ## Analytics and reports
 
 Mora does not include a Mora-operated usage-analytics service or automatically
-upload support reports or chat transcripts to the maintainer. The Support diagnostics
-action creates a report for you to copy; it does not submit it. Mora is designed
+upload support reports or chat transcripts to the maintainer. **Copy support report**
+in Settings puts a report on your clipboard; it does not submit it. Mora is designed
 to remove credentials from diagnostics, but review reports, screenshots, logs
 and private links before sharing them anywhere.
+
+The optional donation address in Settings is fixed text that you can copy. Showing or
+copying it makes no network request.
 
 Information you choose to publish on GitHub is public and is processed by GitHub
 under its own privacy policy. This document does not cover third-party software,

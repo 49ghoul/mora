@@ -13,24 +13,27 @@ OBS  ──►  Mora (holds it for the delay you choose)  ──►  Twitch · Y
 ```
 
 <p>
-  <img src="images/live.png" alt="Mora's Live screen in English with a 30 second delay" width="49%">
+  <img src="images/live.png" alt="Mora's Live screen with a 30 second delay" width="49%">
   <img src="images/languages.png" alt="Mora's Live screen in Spanish with a 30 second delay" width="49%">
 </p>
 
 ## Download
 
 **[Download Mora for Windows](https://github.com/ahizechi/Mora/releases/latest)**, then run the
-`setup.exe` installer from that page. Mora is free and keeps itself up to date.
+`setup.exe` installer from that page. Mora is free and keeps itself up to date. An update waits
+until you stop broadcasting.
 
-Windows 10 or 11, 64-bit. If Windows shows a blue "protected your PC" box, choose
-**More info → Run anyway**.
+You need Windows 10 or 11, 64-bit. Mora isn't code-signed, so Windows may show a blue
+**Windows protected your PC** box. If it does, choose **More info → Run anyway**. Before an
+update installs, Mora checks it against Mora's own signature, and every release lists SHA-256
+checksums for its files.
 
 ## Features
 
 ### Change the delay while you're live
 
 Pick **Live**, 10 s, 30 s, 60 s or 2 min, or nudge it in 2-second steps with − and +. The
-longest delay is 2 minutes by default, and you can raise it to 3 in Settings.
+longest delay is 2 minutes by default. You can change it to 1 or 3 minutes in Settings.
 
 - **Adding delay** replays the last few seconds, so viewers see them again.
 - **Removing delay** jumps ahead to live, so viewers skip those seconds.
@@ -41,25 +44,29 @@ longest delay is 2 minutes by default, and you can raise it to 3 in Settings.
 ### Stream everywhere at once
 
 Add up to 8 outputs: Twitch, YouTube, TikTok, Kick, or any RTMP or RTMPS server. Each output
-has its own key and can be switched on or off while you're live. If one platform drops, the
-others keep going and Mora keeps retrying the one that dropped.
+has its own key, and you can switch it on or off while you're live. Switching one on starts
+Mora if it isn't already running. If one platform drops, the others keep going and Mora keeps
+reconnecting the one that dropped. Outputs and Health show what went wrong.
 
 <p>
-  <img src="images/outputs.png" alt="Outputs: Twitch, YouTube, TikTok and Kick live at once" width="49%">
-  <img src="images/setup.png" alt="Setup: point OBS at Mora, add outputs, start streaming" width="49%">
+  <img src="images/outputs.png" alt="Outputs: Twitch, YouTube, TikTok and Kick, all live" width="49%">
+  <img src="images/setup.png" alt="Setup: send OBS to Mora, choose where to stream, check OBS settings" width="49%">
 </p>
 
 ### Vertical video for TikTok, Shorts and Reels
 
 Stream a 9:16 vertical video alongside your normal one, using the free
-[Aitum Vertical](https://github.com/Aitum/obs-vertical-canvas/releases) plugin for OBS. The same delay control drives both. Once
-Mora is connected to OBS, **Set up in OBS** fills in Aitum's stream settings for you.
+[Aitum Vertical](https://github.com/Aitum/obs-vertical-canvas/releases) plugin for OBS. The same
+delay control drives both videos. The vertical video checklist in Setup connects to OBS, checks
+that Aitum is installed, and gives you the server and key to paste into Aitum's stream
+settings. It then confirms that the vertical stream is reaching Mora.
 
 ### TikTok through Streamlabs
 
 If your TikTok account streams through Streamlabs, connect it in Mora and you don't need to
 copy a key. Mora starts your TikTok LIVE when your delayed stream starts, and ends it once
-viewers have seen the last delayed seconds. TikTok's stream key works too.
+viewers have seen the last delayed seconds. TikTok's stream key works too, and either kind of
+TikTok output can open TikTok LIVE Center.
 
 ### All your chat in one place
 
@@ -69,38 +76,31 @@ Read Twitch, YouTube, TikTok and Kick chat together:
 - or on your stream as a browser source.
 
 Super Chats, subscriptions, gifts, badges, and 7TV, BetterTTV and FrankerFaceZ emotes all show
-up.
+up. You can hide people, highlight words and choose what appears on stream.
 
 ### Overlays
 
-A **delay badge** shows viewers LIVE or the delay they actually have. It sits next to an
-**on-stream chat** you can add to any OBS scene as a browser source.
+A **delay badge** shows viewers LIVE or the delay they actually have. An **on-stream chat**
+shows your combined chat. Add either one to any OBS scene as a browser source from
+**Chat → On stream**.
 
 <p>
-  <img src="images/chat.png" alt="Chat from four platforms in one list" width="49%">
-  <img src="images/auto.png" alt="Automatic delay for OBS scenes and games" width="49%">
+  <img src="images/chat.png" alt="Twitch, YouTube, TikTok and Kick chats connected, with an example chat" width="49%">
+  <img src="images/health.png" alt="Health: four outputs live, both inputs receiving, four chats connected" width="49%">
 </p>
 
-### Automatic delay
+### Health, shortcuts and alerts
 
-Give each OBS scene its own delay: none on *Just Chatting*, 30 seconds on *Gameplay*. Mora
-follows the scene that's on screen. For VALORANT and League of Legends, Mora can also apply your
-delay when a match starts and restore the previous one when it ends. This game detection is
-experimental.
-
-### Shortcuts, alerts and health
-
+- **Health:** one page shows every output, input and chat, and tells you what to do when one
+  isn't working. It also keeps a summary of your last stream and a history of earlier ones.
 - **Shortcuts:** keyboard shortcuts for adding delay, going back to live and each preset. They
   work with a Stream Deck too.
 - **Alerts:** sounds and Windows notifications when an output drops or OBS stops sending.
-- **Health:** shows whether each output and input is working and what to do if one isn't, plus
-  a history of earlier streams.
 
 ### Five languages
 
 English, Español, Français, Deutsch and Português (Brasil). Pick one in **Settings → General**.
 It covers the window, alerts, the chat dock, the overlays and the setup guide.
-
 
 ### Your stream, untouched
 
@@ -112,15 +112,17 @@ It covers the window, alerts, the chat dock, the overlays and the setup guide.
 
 ## Get started
 
-1. **Point OBS at Mora.** Open Mora's **Setup** tab. In OBS, go to Settings → Stream, set
+1. **Send OBS to Mora.** Open Mora's **Setup** tab. In OBS, go to Settings → Stream, set
    Service to *Custom*, and paste the server and key that Setup shows. Streamlabs Desktop works
    the same way.
-2. **Turn off Enhanced Broadcasting.** In OBS, make sure **Enhanced Broadcasting** is off.
+2. **Check your OBS settings.** Turn **Enhanced Broadcasting** off, and use H.264 video, AAC
+   audio, CBR and a 2-second keyframe interval.
 3. **Add where you stream.** Open **Outputs**, press **Add output**, pick the platform and paste
    its stream key. Mora tells you where each platform keeps its key.
 4. **Go live.** Start streaming in OBS, then change the delay in Mora whenever you like.
 
-The full setup guide opens from Setup or Settings, and also works offline.
+The full setup guide opens from Setup or Settings and works offline. Each release also includes
+it as `setup-guide.html`.
 
 ## What you need
 
@@ -129,6 +131,18 @@ The full setup guide opens from Setup or Settings, and also works offline.
 - A stream key for each platform, or TikTok LIVE access through Streamlabs.
 - Enough upload speed. Mora sends a full copy of your stream to each platform, so two platforms
   at 8000 kbps need about 17 Mbps of steady upload.
+
+## Help
+
+- **Something not working?** Open **Health**. It says what's wrong and what to do next.
+- **Still stuck?** [Open an issue](https://github.com/ahizechi/Mora/issues). If it helps, include
+  the report from **Settings → General → Copy support report**. Mora removes your keys from it,
+  but issues are public, so read it before you post.
+- **What changed?** Open **Settings → General → What's new**, or see the
+  [releases](https://github.com/ahizechi/Mora/releases).
+
+Mora is free. If you'd like to support it, **Settings → General** shows an optional Solana
+(SOL) donation address.
 
 ## Usage and privacy
 

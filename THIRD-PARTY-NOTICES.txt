@@ -4,12 +4,6 @@ Mora is proprietary software (see [LICENSE](LICENSE)). Its distributed binaries 
 with, and statically link, third-party open-source components that remain licensed under
 their own terms. This file provides the attribution those licenses require.
 
-The bundled `src-tauri/src/games/riotgames.pem` is Riot Games' published LoL Game
-Engineering Certificate Authority, downloaded from
-<https://static.developer.riotgames.com/docs/lol/riotgames.pem> on 2026-09-25
-(file SHA-256 `DA884275737F024B33C93AE5D28BDB002768A3CB73752AB40254A32218193521`).
-It is a public trust anchor for League's local HTTPS endpoint, not borrowed program code.
-
 ## Windows notification addition (2026-09-30)
 
 Mora uses `tauri-plugin-notification` 2.4.0 to show Windows alerts from the Rust backend.
@@ -42,9 +36,9 @@ the inventory after any dependency change so this stays accurate:
 
     cargo tree -e normal --format "{p} == {l}" | sort -u
 
-The default audience service uses `tokio-tungstenite` and `tungstenite`. Some entries,
-including `tokio-stream`, belong to the deferred OAuth backend behind the disabled-by-default
-`chat-preview` feature. Their attribution is retained even when that feature is compiled out.
+This inventory covers the Windows runtime. It also includes entries outside that graph.
+Each earlier installer carries its own notices. Check the current inventory with
+`node scripts/check-windows-notices.cjs` after resolving Cargo.lock.
 
 The **full license text** of every component follows in two sections:
 
@@ -111,7 +105,7 @@ Upstream: <https://github.com/vercel/geist-font>.
 - clap_lex v1.1.0 — MIT OR Apache-2.0
 - colorchoice v1.0.5 — MIT OR Apache-2.0
 - const-oid v0.10.2 — Apache-2.0 OR MIT
-- cookie v0.18.1 — MIT OR Apache-2.0
+- cookie v0.18.3 — MIT OR Apache-2.0
 - cpufeatures v0.2.17 — MIT OR Apache-2.0
 - cpufeatures v0.3.0 — MIT OR Apache-2.0
 - crc32fast v1.5.0 — MIT OR Apache-2.0
@@ -150,7 +144,7 @@ Upstream: <https://github.com/vercel/geist-font>.
 - flate2 v1.1.9 — MIT OR Apache-2.0
 - fnv v1.0.7 — Apache-2.0 / MIT
 - foldhash v0.2.0 — Zlib
-- form_urlencoded v1.2.2 — MIT OR Apache-2.0
+- form_urlencoded v1.2.3 — MIT OR Apache-2.0
 - futures-channel v0.3.33 — MIT OR Apache-2.0
 - futures-core v0.3.33 — MIT OR Apache-2.0
 - futures-macro v0.3.33 (proc-macro) — MIT OR Apache-2.0
@@ -251,16 +245,14 @@ Upstream: <https://github.com/vercel/geist-font>.
 - regex-syntax v0.8.11 — MIT OR Apache-2.0
 - reqwest v0.13.4 — MIT OR Apache-2.0
 - ring v0.17.14 — Apache-2.0 AND ISC
-- rml_amf0 v0.3.0 — MIT
+- rml_amf0 v0.3.0 — MIT (vendored with AMF0 decode and property-length limits)
 - rml_rtmp v0.8.0 — MIT
 - rustc-hash v2.1.3 — Apache-2.0 OR MIT
-- rustls v0.23.42 — Apache-2.0 OR ISC OR MIT
-- rustls v0.23.45 — Apache-2.0 OR ISC OR MIT
+- rustls v0.23.46 — Apache-2.0 OR ISC OR MIT
 - rustls-native-certs v0.8.4 — Apache-2.0 OR ISC OR MIT
 - rustls-pki-types v1.15.0 — MIT OR Apache-2.0
 - rustls-platform-verifier v0.7.0 — MIT OR Apache-2.0
-- rustls-webpki v0.103.13 — ISC
-- rustls-webpki v0.103.15 — ISC
+- rustls-webpki v0.103.16 — ISC
 - ryu v1.0.23 — Apache-2.0 OR BSL-1.0
 - same-file v1.0.6 — Unlicense/MIT
 - schannel v0.1.29 — MIT
@@ -357,7 +349,7 @@ Upstream: <https://github.com/vercel/geist-font>.
 - unicode-ident v1.0.24 — (MIT OR Apache-2.0) AND Unicode-3.0
 - unicode-segmentation v1.13.3 — MIT OR Apache-2.0
 - untrusted v0.9.0 — ISC
-- url v2.5.8 — MIT OR Apache-2.0
+- url v2.5.9 — MIT OR Apache-2.0
 - urlpattern v0.3.0 — MIT
 - utf8_iter v1.0.4 — Apache-2.0 OR MIT
 - utf8parse v0.2.2 — Apache-2.0 OR MIT
@@ -458,7 +450,7 @@ block; the "Applies to" line names every component that block covers.
 
 ### License text 1 — file(s): LICENSE-APACHE (58 components)
 
-Applies to: atomic-waker v1.1.2, base64 v0.22.1, bitflags v1.3.2, bitflags v2.13.1, camino v1.2.4, cfg-if v1.0.4, crossbeam-channel v0.5.16, crossbeam-utils v0.8.22, displaydoc v0.2.6 (proc-macro), equivalent v1.0.2, fastrand v2.5.0, flate2 v1.1.9, fnv v1.0.7, form_urlencoded v1.2.2, glob v0.3.4, hashbrown v0.12.3, hashbrown v0.17.1, heck v0.5.0, html5ever v0.38.0, httparse v1.10.1, hyper-rustls v0.27.9, idna v1.1.0, idna_adapter v1.2.2, indexmap v1.9.3, indexmap v2.14.0, lazy_static v1.5.0, lock_api v0.4.14, log v0.4.33, markup5ever v0.38.0, mime v0.3.17, muda v0.19.3, once_cell v1.21.4, parking_lot v0.12.5, parking_lot_core v0.9.12, percent-encoding v2.3.2, png v0.17.16, regex v1.13.1, regex-automata v0.4.16, regex-syntax v0.8.11, rustls v0.23.42, scopeguard v1.2.0, serde_with v3.21.0, serde_with_macros v3.21.0 (proc-macro), servo_arc v0.4.3, smallvec v1.15.2, socket2 v0.5.10, socket2 v0.6.5, stable_deref_trait v1.2.1, string_cache v0.9.0, tempfile v3.27.0, tendril v0.5.1, thread_local v1.1.10, unicode-segmentation v1.13.3, url v2.5.8, uuid v1.24.0, web_atoms v0.2.5, window-vibrancy v0.6.0, wry v0.55.1
+Applies to: atomic-waker v1.1.2, base64 v0.22.1, bitflags v1.3.2, bitflags v2.13.1, camino v1.2.4, cfg-if v1.0.4, crossbeam-channel v0.5.16, crossbeam-utils v0.8.22, displaydoc v0.2.6 (proc-macro), equivalent v1.0.2, fastrand v2.5.0, flate2 v1.1.9, fnv v1.0.7, form_urlencoded v1.2.3, glob v0.3.4, hashbrown v0.12.3, hashbrown v0.17.1, heck v0.5.0, html5ever v0.38.0, httparse v1.10.1, hyper-rustls v0.27.9, idna v1.1.0, idna_adapter v1.2.2, indexmap v1.9.3, indexmap v2.14.0, lazy_static v1.5.0, lock_api v0.4.14, log v0.4.33, markup5ever v0.38.0, mime v0.3.17, muda v0.19.3, once_cell v1.21.4, parking_lot v0.12.5, parking_lot_core v0.9.12, percent-encoding v2.3.2, png v0.17.16, regex v1.13.1, regex-automata v0.4.16, regex-syntax v0.8.11, rustls v0.23.46, scopeguard v1.2.0, serde_with v3.21.0, serde_with_macros v3.21.0 (proc-macro), servo_arc v0.4.3, smallvec v1.15.2, socket2 v0.5.10, socket2 v0.6.5, stable_deref_trait v1.2.1, string_cache v0.9.0, tempfile v3.27.0, tendril v0.5.1, thread_local v1.1.10, unicode-segmentation v1.13.3, url v2.5.9, uuid v1.24.0, web_atoms v0.2.5, window-vibrancy v0.6.0, wry v0.55.1
 
 ```text
                               Apache License
@@ -2923,7 +2915,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### License text 31 — file(s): LICENSE-MIT (3 components)
 
-Applies to: idna v1.1.0, percent-encoding v2.3.2, url v2.5.8
+Applies to: idna v1.1.0, percent-encoding v2.3.2, url v2.5.9
 
 ```text
 Copyright (c) 2013-2025 The rust-url developers
@@ -4789,7 +4781,7 @@ Applies to: utf8_iter v1.0.4, zeroize v1.9.0
 
 ### License text 52 — file(s): LICENSE-MIT (2 components)
 
-Applies to: hyper-rustls v0.27.9, rustls v0.23.42
+Applies to: hyper-rustls v0.27.9, rustls v0.23.46
 
 ```text
 Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
@@ -5116,7 +5108,7 @@ Apache License
 
 ### License text 57 — file(s): LICENSE-ISC (2 components)
 
-Applies to: hyper-rustls v0.27.9, rustls v0.23.42
+Applies to: hyper-rustls v0.27.9, rustls v0.23.46
 
 ```text
 ISC License (ISC)
@@ -6941,7 +6933,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### License text 88 — file(s): LICENSE-MIT (1 component)
 
-Applies to: form_urlencoded v1.2.2
+Applies to: form_urlencoded v1.2.3
 
 ```text
 Copyright (c) 2013-2016 The rust-url developers
@@ -9737,7 +9729,7 @@ SOFTWARE.
 
 ### License text 126 — file(s): LICENSE (1 component)
 
-Applies to: rustls-webpki v0.103.13
+Applies to: rustls-webpki v0.103.16
 
 ```text
 Except as otherwise noted, this project is licensed under the following
@@ -9937,7 +9929,7 @@ Applies to: untrusted v0.9.0
 
 ### License text 133 — file(s): LICENSE-MIT (1 component)
 
-Applies to: cookie v0.18.1
+Applies to: cookie v0.18.3
 
 ```text
 Copyright (c) 2017 Sergio Benitez
@@ -14151,7 +14143,7 @@ SOFTWARE.
 
 ### License text 193 — file(s): LICENSE-APACHE (1 component)
 
-Applies to: cookie v0.18.1
+Applies to: cookie v0.18.3
 
 ```text
                               Apache License
@@ -15333,9 +15325,9 @@ THE SOFTWARE.
 ```
 
 
-Lucide 0.468.0 — bundled SVG path data in ui/icons.js
+Lucide 0.468.0 — bundled SVG path data in ui/icons.js and ui/styles.css
 Source: https://github.com/lucide-icons/lucide/tree/0.468.0
-Icons: monitor, smartphone, radio, gamepad-2, panels-top-left, timer, messages-square, chevron-right, clapperboard, inbox, life-buoy.
+Icons: arrow-up-right, check, chevron-down (styles.css select caret), chevron-right, inbox, monitor, radio, smartphone.
 
 ISC License
 
